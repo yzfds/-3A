@@ -74,9 +74,14 @@ python3 -m http.server 8000
 
 ```text
 .
-├── index.html   # 游戏入口：场景、逻辑、界面和内置渲染代码
-├── README.md    # 试玩入口、玩法与运行说明
-└── .gitignore   # 本地系统文件忽略规则
+├── index.html      # 游戏入口：场景、逻辑、界面和内置渲染代码
+├── README.md       # 试玩入口、玩法与运行说明
+├── DEVELOPMENT.md  # 性能基准、回归结果与动画检视入口
+└── .gitignore      # 本地系统文件忽略规则
 ```
 
 本仓库保存「几猫国产3A大作_V1.html」的单文件版本，入口统一命名为 `index.html`，原页面内容保持完整。
+
+## 开发与验证
+
+第一轮性能优化、近战与换弹修复、基准数据和动画慢放/关键帧检视入口见 [DEVELOPMENT.md](DEVELOPMENT.md)。
