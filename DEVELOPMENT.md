@@ -209,6 +209,18 @@ URL 加 `?sandbox=1`（或 `?map=big`，为后续大地图预留）进入沙盒�
 
 验证：`node --check` 通过；普通战役 `?bench=1&q=low&dynres=0` 渲染正常、无控制台异常；`?map=big&sandbox=1&shot=1&cam=-70,30,60,-110,0,0` 俯视截图能看到完整的集装箱街区与围栏；`?map=big&sandbox=1&autostart=1&q=low` 正常进入游玩、无报错。
 
+## 第七轮：可射击的人形敌人
+
+大地图/沙盒里现在会生成持枪人形敌人（程序化低模，无外部资源）：
+
+- **数量与生成**：`?map=big` 生成 12 名，普通沙盒 6 名；沙盒中每 6 秒补位到目标数量。出生点复用关卡 `enemySpawns` 的地面点，优先刷在离玩家 20 m 以外。
+- **行为**：巡逻用 `nav.findPath` 走向随机可走点；进入 60 m 且 `lineOfSight` 通过后进入交战，转向玩家、15 m 外推进、按 1.2–2.7 s 冷却用 `combat.enemyShot` 点射（伤害 7，带散布）。
+- **命中区**：头部半径 0.18 m（`weak`，沿用现有 2.2× 弱点倍率）、躯干 0.95–1.5 m 胶囊、腿部 0.25–0.9 m 胶囊；通过包装 `enemies.raycast` 接入现有射击、近战、命中反馈与击杀统计。
+- **动画**：模型带独立肢体枢轴，走路时四肢摆动；死亡后 0.5 s 内倾覆倒地、15 s 后隐藏，并发出 `enemy:killed`（type `human`）。
+- **调试接口**：`__G.soldiers.list`、`__G.soldiers.aliveCount()`。
+
+验证（CDP + 无头 Chrome）：`?map=big&sandbox=1` 下生成 12 名士兵；对头部做 `enemies.raycast` 返回 `part:"weak"`、`enemy.type:"human"`；`damage(999)` 后 `aliveCount` 由 18 降到 17；控制台无异常；`node --check` 通过。
+
 ## 后续性能候选
 
 按优先级继续实测：平面反射的额外世界绘制、阴影图更新与接收端采样、体积雾与长后处理链、渲染目标分配、区域分块合批、首次材质生成和编译卡顿。每次只改一个主要变量并保留前后数据。
