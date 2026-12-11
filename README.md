@@ -75,6 +75,8 @@ python -m http.server 8000
 
 想纯练枪可以加 `?sandbox=1`（例：`http://localhost:8000/?sandbox=1`）：没有中继任务、没有失败结算，敌人会持续补位，阵亡 3 秒后原地重新部署。
 
+想进大地图加 `?map=big`（例：`http://localhost:8000/?map=big`）：可玩范围扩展到约 181×180 m，包含集装箱街区、架高狙击平台、围栏与掩体，同样是自由沙盒模式。
+
 ## 仓库结构
 
 ```text
