@@ -221,6 +221,14 @@ URL 加 `?sandbox=1`（或 `?map=big`，为后续大地图预留）进入沙盒�
 
 验证（CDP + 无头 Chrome）：`?map=big&sandbox=1` 下生成 12 名士兵；对头部做 `enemies.raycast` 返回 `part:"weak"`、`enemy.type:"human"`；`damage(999)` 后 `aliveCount` 由 18 降到 17；控制台无异常；`node --check` 通过。
 
+## 第八轮：标题界面「自由行动」入口
+
+标题菜单在「开始行动」旁新增「自由行动」按钮，点击直接进入大地图沙盒：
+
+- 按钮实现为导航到 `?map=big&autostart=1`（页面级重启，保证世界边界/导航网格按大地图参数初始化）。
+- 与手动输入 `?map=big` 完全等价：无中继任务、无失败结算、12 名持枪人形敌人、自由攻击。
+- CDP 验证：点击按钮后 `location.search` 为 `?map=big&autostart=1`、`game.state=playing`、`__G.soldiers.list.length=12`、控制台无异常。
+
 ## 后续性能候选
 
 按优先级继续实测：平面反射的额外世界绘制、阴影图更新与接收端采样、体积雾与长后处理链、渲染目标分配、区域分块合批、首次材质生成和编译卡顿。每次只改一个主要变量并保留前后数据。
