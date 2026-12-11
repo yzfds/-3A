@@ -73,6 +73,8 @@ python -m http.server 8000
 
 打开 <http://localhost:8000>，点击「开始行动」。运行不流畅时，在游戏设置里降低画质。
 
+想纯练枪可以加 `?sandbox=1`（例：`http://localhost:8000/?sandbox=1`）：没有中继任务、没有失败结算，敌人会持续补位，阵亡 3 秒后原地重新部署。
+
 ## 仓库结构
 
 ```text
