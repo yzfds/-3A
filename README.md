@@ -99,6 +99,8 @@ python -m http.server 8000
 
 性能基准数据、11 项战斗状态自动回归、统一天气导演的实现边界，以及慢放 / 关键帧检视入口，都记录在 [DEVELOPMENT.md](DEVELOPMENT.md)。
 
+开发预览入口：`?show=human` 可查看程序化人形士兵模型（开发中，后续接入动作与 AI），`?show=weapon&wpose=hip` 等可查看第一人称武器动作。
+
 ## 来源与致谢
 
 - 原版 / 上游项目：[h-pl/jimao-3a](https://github.com/h-pl/jimao-3a)（几猫国产 3A 大作）。
